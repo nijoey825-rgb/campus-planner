@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캠퍼스 타임</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+<script src="pl2.js" defer></script>
+<script src="ocr.js" defer></script>
+<link href="pl1.css" rel="stylesheet">
+
+</head>
+<body>
+<header>
+    <img id="logo" src="Designer.png"/>
+    <h1>Campus Time</h1>
+    <nav><button class="on" data-p="p1">시간표</button><button data-p="p2">과제</button><button data-p="p3">달력</button></nav>
+</header>
+<main>
+
+<!-- 시간표 -->
+<section id="p1" class="pg on">
+  <div class="card row">
+    <button id="wkPrev">‹</button><b id="wkLabel"></b><button id="wkNext">›</button><button id="wkNow">이번 주</button>
+    <span class="mut">|</span>
+    <label>시간표 이미지 <input type="file" id="imgFile" accept="image/*"></label>
+    <label>투명도 <input type="range" id="imgOp" min="10" max="90" value="45"></label>
+    <button id="imgClr">이미지 지우기</button>
+  </div>
+  <div class="card">
+    <h3>수업·약속 추가 <small>(시간표 빈 곳을 클릭하면 요일·시간이 채워져요)</small></h3>
+    <div class="row">
+      <select id="fType"><option value="c">수업 (매주 반복)</option><option value="a">약속 (이 주만)</option></select>
+      <input id="fName" placeholder="이름">
+      <select id="fDay"></select>
+      <input type="time" id="fS" value="09:00"> ~ <input type="time" id="fE" value="10:00">
+      <input type="color" id="fColor" value="#3b6fd8">
+      <button class="pri" id="fAdd">추가</button>
+    </div>
+  </div>
+  <div class="card ttwrap">
+    <div id="tt"></div>
+    <img id="ttimg" alt="">
+  </div>
+  <div class="card">
+    <h3>시간표 공유 · 약속 잡기</h3>
+    <div class="row"><input id="myName" placeholder="내 이름"><button id="cpLink">공유 링크 복사</button></div>
+    <textarea id="myCode" readonly></textarea>
+    <div class="row" style="margin-top:8px"><input id="fCode" placeholder="친구가 보낸 링크 또는 코드 붙여넣기" style="flex:1"><button class="pri" id="fImp">친구 추가</button></div>
+    <div id="friends" class="fr"></div>
+    <h3 style="margin-top:10px">이번 주 모두가 비는 시간 <small>(09:00–21:00, 1시간 이상)</small></h3>
+    <div id="free"></div>
+  </div>
+</section>
+
+<!-- 과제 -->
+<section id="p2" class="pg">
+  <div class="card row">
+    <input id="hTitle" placeholder="과제 이름" style="flex:1;min-width:140px">
+    <label>시작 <input type="date" id="hStart"></label>
+    <label>마감 <input type="date" id="hDue"></label>
+    <button class="pri" id="hAdd">과제 추가</button>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><button data-nav="hw" data-v="-1">‹</button><b id="hwLabel"></b><button data-nav="hw" data-v="1">›</button></div>
+      <div id="hwCal"></div>
+    </div>
+    <div class="card"><h3>우선순위 <small>끌어서 순서 바꾸기</small></h3><ul id="prio"></ul></div>
+  </div>
+</section>
+
+<!-- 일반 달력 -->
+<section id="p3" class="pg">
+  <div class="two">
+    <div>
+      <div class="card row">
+        <input id="eTitle" placeholder="일정 (예: 기말고사)" style="flex:1;min-width:140px">
+        <input type="date" id="eDate"><select id="eCat"></select>
+        <button class="pri" id="eAdd">일정 추가</button>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><button data-nav="cal" data-v="-1">‹</button><b id="calLabel"></b><button data-nav="cal" data-v="1">›</button></div>
+        <div id="cal"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>카테고리 · 색상</h3>
+      <div id="catList"></div>
+      <div class="cr"><input type="color" id="nColor" value="#e8590c"><input type="text" id="nName" placeholder="새 카테고리"><button id="nAdd">추가</button></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
